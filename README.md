@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LuxePak — Premium Packaging Website
 
-## Getting Started
+A premium custom packaging manufacturer website inspired by Bocpak, built with Next.js App Router, Tailwind CSS v4, Framer Motion, GSAP, Lenis, and Swiper.
 
-First, run the development server:
+## Quick start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/              # Layout, homepage, SEO routes
+├── components/       # UI, layout, animations, providers
+├── sections/         # Homepage sections (ordered per spec)
+├── animations/       # Framer Motion variants & easing
+├── hooks/            # Lenis, magnetic interactions
+├── lib/              # Utils, design tokens, static data
+├── cms/              # CMS schema stubs (Phase 4)
+└── types/
+```
 
-## Learn More
+## Homepage order
 
-To learn more about Next.js, take a look at the following resources:
+Announcement → Header → Hero → Trust → Products → Configurator → Why Choose Us → Industries → Case Studies → Process → Testimonials → FAQ → Quote Funnel → Contact → Footer
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Phases completed
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Phase 1:** Design system (colors, typography, spacing, shadows, theme)
+- **Phase 2:** Core layout (announcement bar, floating header, mega menu, footer, sticky mobile CTA, Lenis + theme providers)
+- **Phase 3:** All homepage sections with GSAP/Framer Motion animations
+- **Phase 4–6 (partial):** CMS schemas, multi-step quote form (Zod + RHF), robots/sitemap, JSON-LD
 
-## Deploy on Vercel
+## Next steps
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Wire Sanity or Strapi to `src/cms/schemas.ts`
+- Add product detail pages (`/products/[slug]`)
+- Connect quote/contact forms to API or email service
+- Replace Unsplash placeholders with brand photography
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scripts
+
+| Command        | Description          |
+|----------------|----------------------|
+| `npm run dev`  | Development server   |
+| `npm run build`| Production build     |
+| `npm run lint` | ESLint               |

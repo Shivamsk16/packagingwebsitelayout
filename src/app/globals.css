@@ -2,25 +2,195 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #111111;
+  --muted: #f5f5f5;
+  --muted-foreground: #6b6b6b;
+  --surface: #1c1c1c;
+  --border: #ededed;
+  --accent: #d4af37;
+  --accent-foreground: #111111;
+  --card: #ffffff;
+  --glass: rgba(255, 255, 255, 0.72);
+  --shadow-premium: 0 24px 80px -24px rgba(17, 17, 17, 0.18);
+  --shadow-soft: 0 12px 40px -16px rgba(17, 17, 17, 0.12);
+  --section-py: clamp(4rem, 8vw, 12.5rem);
+  --radius-card: 1.5rem;
+  --radius-form: 1.25rem;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --muted: #1c1c1c;
+  --muted-foreground: #a3a3a3;
+  --surface: #141414;
+  --border: #2a2a2a;
+  --card: #141414;
+  --glass: rgba(20, 20, 20, 0.78);
+  --shadow-premium: 0 24px 80px -24px rgba(0, 0, 0, 0.55);
+  --shadow-soft: 0 12px 40px -16px rgba(0, 0, 0, 0.4);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-card: var(--card);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-syne);
+  --radius-card: var(--radius-card);
+  --radius-form: var(--radius-form);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-syne), system-ui, sans-serif;
+}
+
+.section-padding {
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
+}
+
+.glass-panel {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+}
+
+.glass-white {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 12px 40px -16px rgba(17, 17, 17, 0.1);
+}
+
+/* Section color rhythm */
+.section-hero {
+  background: #1732a8;
+  color: #ffffff;
+}
+
+.section-white {
+  background: #ffffff;
+  color: #111111;
+}
+
+.section-lavender {
+  background: linear-gradient(135deg, #e7eaf7 0%, #daddf0 40%, #ead7ec 100%);
+  color: #111111;
+}
+
+.section-pastel {
+  position: relative;
+  background: linear-gradient(135deg, #dce8eb 0%, #e7eef0 40%, #f3ebd8 100%);
+  color: #111111;
+  overflow: hidden;
+}
+
+.section-pastel::before,
+.section-pastel::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+}
+
+.section-pastel::before {
+  left: -8%;
+  top: 20%;
+  width: 420px;
+  height: 420px;
+  background: rgba(236, 168, 200, 0.25);
+}
+
+.section-pastel::after {
+  right: -5%;
+  bottom: 10%;
+  width: 380px;
+  height: 380px;
+  background: rgba(245, 223, 180, 0.2);
+}
+
+.section-quote {
+  background: linear-gradient(135deg, #1732a8 0%, #5b3cc4 50%, #e15cc5 100%);
+  color: #ffffff;
+}
+
+.section-footer {
+  background: #111111;
+  color: #ffffff;
+}
+
+.shadow-premium {
+  box-shadow: var(--shadow-premium);
+}
+
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #d4af37 0%, #f5e6a8 50%, #b8941f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
